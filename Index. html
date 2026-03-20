@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Student Registration</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+            background-size: 300% 300%;
+            animation: bgMove 12s ease infinite;
+        }
+
+        @keyframes bgMove {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .container {
+            width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            color: #000;
+        }
+
+        h2 {
+            text-align: center;
+            color: #222;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            box-shadow: 0 0 5px #6a5acd;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row input {
+            width: 100%;
+        }
+
+        .btn {
+            width: 48%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: #6a5acd;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #ff4b5c;
+            color: white;
+            float: right;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            transition: 0.3s;
+        }
+
+        .success {
+            text-align: center;
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            let name = document.forms["regForm"]["name"].value;
+            let email = document.forms["regForm"]["email"].value;
+            let phone = document.forms["regForm"]["phone"].value;
+            let id = document.forms["regForm"]["studentId"].value;
+
+            if (name === "") {
+                alert("Enter your name");
+                return false;
+            }
+
+            if (!email.includes("@")) {
+                alert("Invalid email");
+                return false;
+            }
+
+            if (phone.length != 10 || isNaN(phone)) {
+                alert("Invalid phone number");
+                return false;
+            }
+
+            if (id === "") {
+                alert("Student ID required");
+                return false;
+            }
+
+            document.getElementById("msg").innerHTML = "🎉 Registration Completed Successfully!";
+            return false;
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎓 Student Registration</h2>
+
+    <form name="regForm" onsubmit="return validateForm()">
+
+        <label>Full Name:</label>
+        <input type="text" name="name" placeholder="Enter full name">
+
+        <div class="row">
+            <div>
+                <label>Student ID:</label>
+                <input type="text" name="studentId" placeholder="ID">
+            </div>
+            <div>
+                <label>Age:</label>
+                <input type="number" placeholder="Age">
+            </div>
+        </div>
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Enter email">
+
+        <label>Phone:</label>
+        <input type="text" name="phone" placeholder="10-digit number">
+
+        <label>Date of Birth:</label>
+        <input type="date">
+
+        <label>Gender:</label>
+        <select>
+            <option>Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>College Name:</label>
+        <input type="text" placeholder="Enter college name">
+
+        <label>Department:</label>
+        <input type="text" placeholder="Department">
+
+        <label>Course:</label>
+        <select>
+            <option>BCA</option>
+            <option>BSc</option>
+            <option>BCom</option>
+            <option>BA</option>
+        </select>
+
+        <label>Year of Study:</label>
+        <select>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+        </select>
+
+        <label>Skills:</label>
+        <input type="text" placeholder="HTML, CSS, Java...">
+
+        <label>Address:</label>
+        <textarea rows="3"></textarea>
+
+        <label>Upload Photo:</label>
+        <input type="file">
+
+        <label>Create Password:</label>
+        <input type="password">
+
+        <label>Confirm Password:</label>
+        <input type="password">
+
+        <button type="submit" class="btn submit-btn">Register</button>
+        <button type="reset" class="btn reset-btn">Reset</button>
+
+    </form>
+
+    <div id="msg" class="success"></div>
+</div>
+
+</body>
+</html>
